@@ -27,15 +27,17 @@ public class GradeBook {
     /**
      * Gradebook constructor.
      *
-     * @param studentName Student name
-     * @param studyForm Student study form
-     * @param currentSemester Current semester
+     * @param studentName          Student name
+     * @param studyForm            Student study form
+     * @param currentSemester      Current semester
      * @param countOfDiplomaGrades planned diploma grades (count)
      */
     public GradeBook(String studentName, StudyForm studyForm, int currentSemester, int countOfDiplomaGrades) {
         this.studentName = Objects.requireNonNull(studentName);
         this.studyForm = Objects.requireNonNull(studyForm);
-        if (currentSemester < 1 || currentSemester > 8) throw new IllegalArgumentException("Семестр 1..8");
+        if (currentSemester < 1 || currentSemester > 8) {
+            throw new IllegalArgumentException("Семестр 1..8");
+        }
         this.currentSemester = currentSemester;
         this.countOfDiplomaGrades = countOfDiplomaGrades;
     }
@@ -126,14 +128,18 @@ public class GradeBook {
      * @return true/false
      */
     public boolean canTransferToBudget() {
-        if (studyForm != StudyForm.PAID) return false;
+        if (studyForm != StudyForm.PAID) {
+            return false;
+        }
 
         List<Integer> sessions = entries.stream()
                 .filter(e -> e.type() == ControlType.EXAM)
                 .map(RecordEntry::semester)
                 .distinct().sorted(Comparator.reverseOrder())
                 .limit(2).toList();
-        if (sessions.size() < 2) return false;
+        if (sessions.size() < 2) {
+            return false;
+        }
 
         return entries.stream()
                 .filter(e -> sessions.contains(e.semester()))
@@ -144,7 +150,9 @@ public class GradeBook {
     private Map<String, Grade> finalDiplomaGrades() {
         Map<String, RecordEntry> last = new HashMap<>();
         for (RecordEntry e : entries) {
-            if (!e.type().isInDiplomaAppendix()) continue;
+            if (!e.type().isInDiplomaAppendix()) {
+                continue;
+            }
             last.merge(e.subject(), e, (a, b) -> b.semester() >= a.semester() ? b : a);
         }
         return last.entrySet().stream()
@@ -160,12 +168,16 @@ public class GradeBook {
     public boolean canGetRedDiploma() {
         Map<String, Grade> finals = finalDiplomaGrades();
 
-        if (finals.values().stream().anyMatch(g -> g == Grade.SATISFACTORY || g.isFail())) return false;
+        if (finals.values().stream().anyMatch(g -> g == Grade.SATISFACTORY || g.isFail())) {
+            return false;
+        }
 
         boolean thesisBad = entries.stream()
                 .filter(e -> e.type() == ControlType.THESIS_DEFENSE)
                 .anyMatch(e -> e.grade() != Grade.EXCELLENT);
-        if (thesisBad) return false;
+        if (thesisBad) {
+            return false;
+        }
 
         long excellent = finals.values().stream().filter(g -> g == Grade.EXCELLENT).count();
         long remaining = Math.max(0, countOfDiplomaGrades - finals.size());
@@ -178,18 +190,26 @@ public class GradeBook {
      * @return true/false
      */
     public boolean canIncreaseScholarShip() {
-        if (studyForm != StudyForm.BUDGET || currentSemester < 2) return false;
+        if (studyForm != StudyForm.BUDGET || currentSemester < 2) {
+            return false;
+        }
 
         List<RecordEntry> session = entries.stream()
                 .filter(e -> e.semester() == currentSemester - 1)
                 .filter(e -> e.type() == ControlType.EXAM || e.type() == ControlType.DIFF_CREDIT
                         || e.type() == ControlType.CREDIT)
                 .toList();
-        if (session.isEmpty()) return false;
-        if (session.stream().anyMatch(e -> e.grade().isFail() || e.grade() == Grade.SATISFACTORY)) return false;
+        if (session.isEmpty()) {
+            return false;
+        }
+        if (session.stream().anyMatch(e -> e.grade().isFail() || e.grade() == Grade.SATISFACTORY)) {
+            return false;
+        }
 
         List<RecordEntry> graded = session.stream().filter(e -> e.grade().isNumeric()).toList();
-        if (graded.isEmpty()) return false;
+        if (graded.isEmpty()) {
+            return false;
+        }
         long excellent = graded.stream().filter(e -> e.grade() == Grade.EXCELLENT).count();
         return (double) excellent / graded.size() >= INCREASED_SCHOLARSHIP_PERCENTAGE;
     }

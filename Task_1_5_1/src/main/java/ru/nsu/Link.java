@@ -2,10 +2,12 @@ package ru.nsu;
 
 import java.util.Objects;
 
+/** Гиперссылка в формате [text](url). */
 public class Link extends Element {
     private final String text;
     private final String url;
 
+    /** Создаёт ссылку с отображаемым текстом и URL. */
     public Link(String text, String url) {
         this.text = text;
         this.url = url;

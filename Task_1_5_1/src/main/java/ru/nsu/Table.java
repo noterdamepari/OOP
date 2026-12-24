@@ -4,9 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/** Таблица Markdown с поддержкой выравнивания столбцов. */
 public class Table extends Element {
+    /** Выравнивание содержимого столбца по левому краю. */
     public static final int ALIGN_LEFT = 0;
+    /** Выравнивание содержимого столбца по правому краю. */
     public static final int ALIGN_RIGHT = 1;
+    /** Выравнивание содержимого столбца по центру. */
     public static final int ALIGN_CENTER = 2;
 
     private final List<List<Element>> rows;
@@ -103,11 +107,13 @@ public class Table extends Element {
         return Objects.hash(rows, alignments);
     }
 
+    /** Билдер для пошаговой сборки таблицы. */
     public static class Builder {
         private final List<List<Element>> rows = new ArrayList<>();
         private final List<Integer> alignments = new ArrayList<>();
         private int rowLimit = Integer.MAX_VALUE;
 
+        /** Задаёт выравнивание для столбцов таблицы. */
         public Builder withAlignments(int... aligns) {
             alignments.clear();
             for (int a : aligns) {
@@ -116,11 +122,13 @@ public class Table extends Element {
             return this;
         }
 
+        /** Ограничивает максимальное количество строк в таблице (включая заголовок). */
         public Builder withRowLimit(int limit) {
             this.rowLimit = limit;
             return this;
         }
 
+        /** Добавляет строку ячеек (строки, числа или элементы Element). */
         public Builder addRow(Object... cells) {
             if (rows.size() >= rowLimit) {
                 return this;
@@ -140,6 +148,7 @@ public class Table extends Element {
             return this;
         }
 
+        /** Собирает неизменяемый объект Table. */
         public Table build() {
             return new Table(this);
         }

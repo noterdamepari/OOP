@@ -2,9 +2,11 @@ package ru.nsu;
 
 import java.util.Objects;
 
+/** Обычный текстовый элемент без форматирования. */
 public class Text extends Element {
     protected final String content;
 
+    /** Создаёт текстовый элемент из строки. */
     public Text(String content) {
         this.content = content;
     }
@@ -31,7 +33,9 @@ public class Text extends Element {
         return Objects.hash(getClass(), content);
     }
 
+    /** Полужирный текст (**text**). */
     public static class Bold extends Text {
+        /** Создаёт полужирный текст. */
         public Bold(String content) {
             super(content);
         }
@@ -42,7 +46,9 @@ public class Text extends Element {
         }
     }
 
+    /** Текст курсивом (*text*). */
     public static class Italic extends Text {
+        /** Создаёт текст курсивом. */
         public Italic(String content) {
             super(content);
         }
@@ -53,7 +59,9 @@ public class Text extends Element {
         }
     }
 
+    /** Зачёркнутый текст (~~text~~). */
     public static class Strike extends Text {
+        /** Создаёт зачёркнутый текст. */
         public Strike(String content) {
             super(content);
         }
@@ -64,7 +72,9 @@ public class Text extends Element {
         }
     }
 
+    /** Однострочный встроенный код (`code`). */
     public static class Code extends Text {
+        /** Создаёт встроенный фрагмент кода. */
         public Code(String content) {
             super(content);
         }

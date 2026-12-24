@@ -1,24 +1,24 @@
 package ru.nsu;
 
-import org.junit.jupiter.api.Test;
-import ru.nsu.Text;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class MarkdownTest {
 
     @Test
     void testTextAndFormatting() {
         Text plain = new Text("hello");
-        Text bold = new Text.Bold("hello");
-        Text italic = new Text.Italic("hello");
-        Text strike = new Text.Strike("hello");
-        Text code = new Text.Code("hello");
-
         assertEquals("hello", plain.toString());
+        Text bold = new Text.Bold("hello");
         assertEquals("**hello**", bold.toString());
+        Text italic = new Text.Italic("hello");
         assertEquals("*hello*", italic.toString());
+        Text strike = new Text.Strike("hello");
         assertEquals("~~hello~~", strike.toString());
+        Text code = new Text.Code("hello");
         assertEquals("`hello`", code.toString());
 
 

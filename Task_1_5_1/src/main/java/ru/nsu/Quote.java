@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Блок цитаты Markdown (> ...). */
+/**
+ * Блок цитаты Markdown (> ...).
+ */
 public class Quote extends Element {
     private final List<Element> lines;
 
@@ -44,22 +46,30 @@ public class Quote extends Element {
         return Objects.hash(lines);
     }
 
-    /** Билдер для пошагового создания цитаты. */
+    /**
+     * Билдер для пошагового создания цитаты.
+     */
     public static class Builder {
         private final List<Element> lines = new ArrayList<>();
 
-        /** Добавляет строку текста в цитату. */
+        /**
+         * Добавляет строку текста в цитату.
+         */
         public Builder addLine(String text) {
             return addLine(new Text(text));
         }
 
-        /** Добавляет элемент Markdown в цитату. */
+        /**
+         * Добавляет элемент Markdown в цитату.
+         */
         public Builder addLine(Element element) {
             lines.add(element);
             return this;
         }
 
-        /** Собирает неизменяемый объект Quote. */
+        /**
+         * Собирает неизменяемый объект Quote.
+         */
         public Quote build() {
             return new Quote(this);
         }

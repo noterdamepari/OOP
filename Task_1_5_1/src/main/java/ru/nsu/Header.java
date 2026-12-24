@@ -2,17 +2,23 @@ package ru.nsu;
 
 import java.util.Objects;
 
-/** Заголовок Markdown (уровни от 1 до 6). */
+/**
+ * Заголовок Markdown (уровни от 1 до 6).
+ */
 public class Header extends Element {
     private final int level;
     private final Element text;
 
-    /** Создаёт заголовок указанного уровня из строки. */
+    /**
+     * Создаёт заголовок указанного уровня из строки.
+     */
     public Header(int level, String text) {
         this(level, new Text(text));
     }
 
-    /** Создаёт заголовок указанного уровня из элемента Markdown. */
+    /**
+     * Создаёт заголовок указанного уровня из элемента Markdown.
+     */
     public Header(int level, Element text) {
         this.level = Math.max(1, Math.min(6, level));
         this.text = text;

@@ -2,7 +2,9 @@ package ru.nsu;
 
 import java.util.Objects;
 
-/** Изображение в формате ![alt](url). */
+/**
+ * Изображение в формате ![alt](url).
+ */
 public class Image extends Element {
     private final String alt;
     private final String url;

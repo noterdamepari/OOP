@@ -88,6 +88,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static class </span><span class="element-name type-name-label">MdList.Builder</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">Билдер для создания списка.</div>
 </div>
 </section>
 <section class="summary">
@@ -118,16 +119,24 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MdList.Builder.html" title="class in ru.nsu">MdList.Builder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addItem(java.lang.String)" class="member-name-link">addItem</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Добавляет текстовый пункт в список.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MdList.Builder.html" title="class in ru.nsu">MdList.Builder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addItem(ru.nsu.Element)" class="member-name-link">addItem</a><wbr>(<a href="Element.html" title="class in ru.nsu">Element</a>&nbsp;element)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Добавляет элемент Markdown как пункт списка.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MdList.html" title="class in ru.nsu">MdList</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#build()" class="member-name-link">build</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Собирает неизменяемый объект MdList.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="MdList.Builder.html" title="class in ru.nsu">MdList.Builder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ordered(boolean)" class="member-name-link">ordered</a><wbr>(boolean&nbsp;ordered)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Переключает режим списка: true — нумерованный, false — маркированный.</div>
+</div>
 </div>
 </div>
 </div>
@@ -166,6 +175,7 @@ loadScripts(document, 'script');</script>
 <h3>ordered</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MdList.Builder.html" title="class in ru.nsu">MdList.Builder</a></span>&nbsp;<span class="element-name">ordered</span><wbr><span class="parameters">(boolean&nbsp;ordered)</span></div>
+<div class="block">Переключает режим списка: true — нумерованный, false — маркированный.</div>
 </div>
 </section>
 </li>
@@ -174,6 +184,7 @@ loadScripts(document, 'script');</script>
 <h3>addItem</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MdList.Builder.html" title="class in ru.nsu">MdList.Builder</a></span>&nbsp;<span class="element-name">addItem</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Добавляет текстовый пункт в список.</div>
 </div>
 </section>
 </li>
@@ -182,6 +193,7 @@ loadScripts(document, 'script');</script>
 <h3>addItem</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MdList.Builder.html" title="class in ru.nsu">MdList.Builder</a></span>&nbsp;<span class="element-name">addItem</span><wbr><span class="parameters">(<a href="Element.html" title="class in ru.nsu">Element</a>&nbsp;element)</span></div>
+<div class="block">Добавляет элемент Markdown как пункт списка.</div>
 </div>
 </section>
 </li>
@@ -190,6 +202,7 @@ loadScripts(document, 'script');</script>
 <h3>build</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="MdList.html" title="class in ru.nsu">MdList</a></span>&nbsp;<span class="element-name">build</span>()</div>
+<div class="block">Собирает неизменяемый объект MdList.</div>
 </div>
 </section>
 </li>

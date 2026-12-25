@@ -35,7 +35,6 @@ class GradeBookTest {
                 () -> new RecordEntry(0, "Матан", ControlType.EXAM, Grade.EXCELLENT));
         assertThrows(IllegalArgumentException.class,
                 () -> new RecordEntry(9, "Матан", ControlType.EXAM, Grade.EXCELLENT));
-        GradeBook gb = book(StudyForm.PAID, 3, 10);
     }
 
     @Test

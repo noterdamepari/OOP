@@ -8,21 +8,29 @@ import java.util.Objects;
  * Таблица Markdown с поддержкой выравнивания столбцов.
  */
 public class Table extends Element {
+
+    /**
+     * Варианты выравнивания столбцов таблицы.
+     */
+    public enum Alignment {
+        LEFT, RIGHT, CENTER
+    }
+
     /**
      * Выравнивание содержимого столбца по левому краю.
      */
-    public static final int ALIGN_LEFT = 0;
+    public static final Alignment ALIGN_LEFT = Alignment.LEFT;
     /**
      * Выравнивание содержимого столбца по правому краю.
      */
-    public static final int ALIGN_RIGHT = 1;
+    public static final Alignment ALIGN_RIGHT = Alignment.RIGHT;
     /**
      * Выравнивание содержимого столбца по центру.
      */
-    public static final int ALIGN_CENTER = 2;
+    public static final Alignment ALIGN_CENTER = Alignment.CENTER;
 
     private final List<List<Element>> rows;
-    private final List<Integer> alignments;
+    private final List<Alignment> alignments;
 
     private Table(Builder builder) {
         List<List<Element>> copy = new ArrayList<>();
@@ -61,7 +69,7 @@ public class Table extends Element {
         sb.append("|");
         for (int c = 0; c < widths.length; c++) {
             String cell = c < row.size() ? row.get(c).toString() : "";
-            int align = (!isHeader && c < alignments.size()) ? alignments.get(c) : ALIGN_LEFT;
+            Alignment align = (!isHeader && c < alignments.size()) ? alignments.get(c) : Alignment.LEFT;
             sb.append(" ").append(pad(cell, widths[c], align)).append(" |");
         }
         sb.append("\n");
@@ -70,11 +78,11 @@ public class Table extends Element {
     private void appendSeparator(StringBuilder sb, int[] widths) {
         sb.append("|");
         for (int c = 0; c < widths.length; c++) {
-            int align = c < alignments.size() ? alignments.get(c) : ALIGN_LEFT;
+            Alignment align = c < alignments.size() ? alignments.get(c) : Alignment.LEFT;
             int w = Math.max(1, widths[c]);
-            if (align == ALIGN_RIGHT) {
+            if (align == Alignment.RIGHT) {
                 sb.append(" ").append("-".repeat(w)).append(":|");
-            } else if (align == ALIGN_CENTER) {
+            } else if (align == Alignment.CENTER) {
                 sb.append(":").append("-".repeat(w)).append(":|");
             } else {
                 sb.append(" ").append("-".repeat(w)).append(" |");
@@ -83,15 +91,15 @@ public class Table extends Element {
         sb.append("\n");
     }
 
-    private String pad(String text, int width, int align) {
+    private String pad(String text, int width, Alignment align) {
         int spaces = width - text.length();
         if (spaces <= 0) {
             return text;
         }
-        if (align == ALIGN_RIGHT) {
+        if (align == Alignment.RIGHT) {
             return " ".repeat(spaces) + text;
         }
-        if (align == ALIGN_CENTER) {
+        if (align == Alignment.CENTER) {
             int left = spaces / 2;
             return " ".repeat(left) + text + " ".repeat(spaces - left);
         }
@@ -120,16 +128,16 @@ public class Table extends Element {
      */
     public static class Builder {
         private final List<List<Element>> rows = new ArrayList<>();
-        private final List<Integer> alignments = new ArrayList<>();
+        private final List<Alignment> alignments = new ArrayList<>();
         private int rowLimit = Integer.MAX_VALUE;
 
         /**
          * Задаёт выравнивание для столбцов таблицы.
          */
-        public Builder withAlignments(int... aligns) {
+        public Builder withAlignments(Alignment... aligns) {
             alignments.clear();
-            for (int a : aligns) {
-                alignments.add(a);
+            for (Alignment a : aligns) {
+                alignments.add(a == null ? Alignment.LEFT : a);
             }
             return this;
         }
